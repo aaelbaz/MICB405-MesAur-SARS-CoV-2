@@ -52,7 +52,7 @@ rank_by_xiao_pi <- function(input_tsv_path, basemean_min = 15, top_n = 5) {
            baseMean >= basemean_min)
   
   top_up <- clean_df %>%
-    filter(log2FoldChange >= 0) %>%
+    filter(log2FoldChange > 0) %>%
     arrange(desc(xiao_pi_score)) %>%
     head(top_n) %>%
     mutate(Direction = "Up-regulated", Rank = row_number())
@@ -84,26 +84,55 @@ write_tsv(top5_bot5_pi_score_genes, "../data/downstream/top5_bot5_pi_score_genes
 ## 5. Generate Summary Bar Plot
 
 ```{r}
+# Gene label + GO Biological Process theme lookup table
+# † = no BP GO term in hamster GAF (grouped via human ortholog on NCBI Gene)
+# ‡ = generic hamster BP GO only (refined via human ortholog on NCBI Gene)
+gene_go_map <- tribble(
+  ~gene_id,       ~Label,                      ~GO_Group,
+  "Uts2",         "Uts2",                      "Neuropeptide & Autonomic",
+  "LOC101831320", "Calca† (LOC101831320)",     "Neuropeptide & Autonomic",
+  "LOC101830239", "Hspa1a (LOC101830239)",     "Metabolism & Proteostasis",
+  "LOC121134227", "Hspa1a-p (LOC121134227)",   "Metabolism & Proteostasis",
+  "Tph2",         "Tph2",                      "Neuropeptide & Autonomic",
+  "LOC106022689", "H2-Q10 (LOC106022689)",     "Antiviral IFN & MHC-I",
+  "Wipf3",        "Wipf3",                     "Synaptic, Ca2+ & Actin",
+  "Parp14",       "Parp14‡",                   "Antiviral IFN & MHC-I",
+  "LOC101836886", "Tgtp2 (LOC101836886)",      "Antiviral IFN & MHC-I",
+  "LOC121133964", "Oas1a-like (LOC121133964)", "Antiviral IFN & MHC-I"
+)
+
+go_colors <- c(
+  "Antiviral IFN & MHC-I"     = "#D95F02",
+  "Inflammation & Immune Reg" = "#E7298A",
+  "Synaptic, Ca2+ & Actin"    = "#1F78B4",
+  "Neuropeptide & Autonomic"  = "#1B9E77",
+  "Metabolism & Proteostasis" = "#B15928"
+)
 
 pi_score_genes_plot_data <- top5_bot5_pi_score_genes %>%
-  mutate(sig_star = case_when(padj < 1e-10 ~ "***",
-                              padj < 1e-4 ~ "**",
-                              padj < 0.05 ~ "*",
-                              TRUE ~ "ns"),
-         bar_label = sprintf("%+.2f %s", log2FoldChange, sig_star)) %>%
+  left_join(gene_go_map, by = "gene_id") %>%
+  mutate(
+    GO_Group  = factor(GO_Group, levels = names(go_colors)),
+    sig_star  = case_when(padj < 1e-10 ~ "***",
+                          padj < 1e-4 ~ "**",
+                          padj <= 0.05 ~ "*",
+                          TRUE ~ "ns"),
+    bar_label = sprintf("%+.2f %s", log2FoldChange, sig_star)
+  ) %>%
   arrange(log2FoldChange)
 
 order <- pi_score_genes_plot_data %>%
-  dplyr::select(gene_id) %>%
+  dplyr::select(Label) %>%
   pull()
 
-xmax <- max(abs(pi_score_genes_plot_data$log2FoldChange) + pi_score_genes_plot_data$lfcSE)*1.38
+xmax <- max(abs(pi_score_genes_plot_data$log2FoldChange) + pi_score_genes_plot_data$lfcSE) * 1.42
 
 pi_score_genes_plot <- pi_score_genes_plot_data %>%
-  ggplot(aes(x = gene_id, y = log2FoldChange, fill = Direction)) +
+  ggplot(aes(x = Label, y = log2FoldChange, fill = GO_Group)) +
   geom_hline(yintercept = 0, color = "black") +
+  geom_hline(yintercept = c(-1, 1), linetype = "dotted", color = "grey50") +
   geom_col(color = "black", width = 0.72) +
-  geom_errorbar(aes(ymin = log2FoldChange-lfcSE, ymax = log2FoldChange+lfcSE),
+  geom_errorbar(aes(ymin = log2FoldChange - lfcSE, ymax = log2FoldChange + lfcSE),
                 width = 0.28,
                 linewidth = 0.5) +
   geom_text(aes(y = if_else(log2FoldChange > 0,
@@ -115,15 +144,19 @@ pi_score_genes_plot <- pi_score_genes_plot_data %>%
             fontface = "bold") +
   scale_x_discrete(limits = order) +
   coord_flip(ylim = c(-xmax, xmax)) +
-  scale_fill_manual(values = c("Up-regulated" = "#EF4444", "Down-regulated" = "#3B82F6")) +
-  labs(x = "Gene ID",
+  scale_fill_manual(values = go_colors) +
+  labs(x = NULL,
        y = expression(log[2]("Fold Change")),
-       fill = "") +
+       fill = NULL) +
   theme_light() +
-  theme(legend.position = "bottom")
+  theme(axis.text.y     = element_text(color = "black", size = 9.5),
+        legend.position = "bottom",
+        legend.text     = element_text(size = 8.5),
+        legend.key.size = unit(0.45, "cm")) +
+  guides(fill = guide_legend(nrow = 1))
 
 pi_score_genes_plot
 
 ggsave("../visualizations/downstream/top_pi_score_genes_bar.png",
-       plot = pi_score_genes_plot, width = 7, height = 4.5, dpi = 300)
+       plot = pi_score_genes_plot, width = 8.5, height = 4.6, dpi = 300)
 ```

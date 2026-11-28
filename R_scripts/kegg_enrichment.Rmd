@@ -50,11 +50,11 @@ diff_expressed_genes <- read_tsv("../data/DESeq2/sam_all_diff_expressed.tsv") %>
 
 # Pull up- and down-regulated gene entrez IDs
 upreg_entrez <- diff_expressed_genes %>%
-  filter(log2FoldChange >= 1, padj < 0.05) %>%
+  filter(log2FoldChange >= 1, padj <= 0.05) %>%
   pull(entrez_id)
 
 downreg_entrez <- diff_expressed_genes %>%
-  filter(log2FoldChange <= -1, padj < 0.05) %>%
+  filter(log2FoldChange <= -1, padj <= 0.05) %>%
   pull(entrez_id)
 
 
@@ -76,7 +76,7 @@ kegg_downreg <- enrichKEGG(gene = downreg_entrez,
 write_tsv(as.data.frame(kegg_upreg),
           "../data/KEGG_enrichment/kegg_upreg.tsv")
 write_tsv(as.data.frame(kegg_downreg),
-          "../data/KEGG_enrichment/kegg_downreg")
+          "../data/KEGG_enrichment/kegg_downreg.tsv")
 ```
 
 ## 4. Visualize Significant Up-regulated KEGG Terms
@@ -86,7 +86,7 @@ write_tsv(as.data.frame(kegg_downreg),
 kegg_upreg_df <- as.data.frame(kegg_upreg) %>%
   filter(category != "Human Diseases") %>%
   head(15) %>%
-  mutate(Direction = "UP",
+  mutate(Direction = "Up-regulated",
          GeneRatio_num = Count/DESize,
          Label = str_wrap(Description, 45))
 
@@ -101,7 +101,7 @@ kegg_upreg_plot <- kegg_upreg_df %>%
   scale_fill_gradient(low = "red", high = "blue", guide = "none") +
   labs(x = "Gene Ratio",
        y = "KEGG Term",
-       color = "p-value",
+       color = "Adjusted p-value",
        size  = "Gene Count") +
   theme_classic() +
   theme(panel.border = element_rect(color = "black"),
@@ -131,12 +131,12 @@ kegg_downreg_plot <- kegg_downreg_df %>%
   ggplot(aes(x = GeneRatio_num, y = Label, color = p.adjust, fill = p.adjust)) +
   geom_col(width = 0.05) +
   geom_point(aes(size = Count)) +
-  scale_size(range = c(3, 8), breaks = c(12, 16, 20)) +
+  scale_size(range = c(3, 8), breaks = c(12, 18, 24, 30)) +
   scale_color_gradient(low = "red", high = "blue") +
   scale_fill_gradient(low = "red", high = "blue", guide = "none") +
   labs(x = "Gene Ratio",
        y = "KEGG Term",
-       color = "p-value",
+       color = "Adjusted p-value",
        size  = "Gene Count") +
   theme_classic() +
   theme(panel.border = element_rect(color = "black"),

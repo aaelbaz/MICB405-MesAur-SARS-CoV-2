@@ -177,6 +177,6 @@ kegg_joined_plot <- kegg_joined_df %>%
 
 kegg_joined_plot
 
-ggsave("../visualizations/KEGG_enrichment/kegg_joined_lolipop.png",
+ggsave("../visualizations/KEGG_enrichment/kegg_joined_bubble.png",
        plot = kegg_joined_plot, width = 10.5, height = 7.5, dpi = 300)
 ```

@@ -213,7 +213,7 @@ updown_plot <- joined_GO_filt_arrange %>%
 
 updown_plot
 
-ggsave("../visualizations/GO_enrichment/upreg_and_downreg_genes_lolipop.png",
+ggsave("../visualizations/GO_enrichment/upreg_and_downreg_genes_bubble.png",
        plot = updown_plot, width = 12, height = 10)
 ```
 

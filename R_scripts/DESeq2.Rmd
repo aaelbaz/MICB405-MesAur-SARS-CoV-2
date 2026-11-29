@@ -1,7 +1,7 @@
 ---
 title: "deseq2_analysis"
 output: html_document
-date: "2026-11-26"
+date: "2026-11-28"
 author: "Jessica Wijaya" "Kyle Yeung" "Alex Elbaz"
 ---
 
@@ -9,7 +9,7 @@ author: "Jessica Wijaya" "Kyle Yeung" "Alex Elbaz"
 
 This script covers the `DESeq2` differential gene expression analysis for our samples.
 
-## 1. Load Libraries
+## 1. Load Libraries & File I/O Paths
 
 ```{r}
 library(tidyverse)
@@ -17,6 +17,13 @@ library(DESeq2)
 library(pheatmap)
 library(RColorBrewer)
 library(ggrepel)
+
+# Rather than duplicating code to conduct the same analysis on different source data,
+# this script instead defines the following paths which can simply be altered to point
+# to different source and ouput directories to conduct the analysis on different source data.
+data_in_path_prefix <- "../data/processed_counts/subset_observations/"
+data_out_path_prefix <- "../data/DESeq2/subset_observations/"
+viz_out_path_prefix <- "../visualizations/DESeq2/subset_observations/"
 ```
 
 ## 2. Load Data
@@ -26,15 +33,15 @@ Note that this analysis uses the processed gene counts from the subset of observ
 ### 2.1 By technical replicate
 
 ```{r}
-rep_metadata <- read_tsv("../data/processed_counts/subset_observations/rep_metadata.tsv")
-rep_count_matrix <- read_tsv("../data/processed_counts/subset_observations/rep_count_matrix.tsv")
+rep_metadata <- read_tsv(paste(data_in_path_prefix, "rep_metadata.tsv", sep=""))
+rep_count_matrix <- read_tsv(paste(data_in_path_prefix, "rep_count_matrix.tsv", sep=""))
 ```
 
 ### 2.2 By biological sample
 
 ```{r}
-sam_metadata <- read_tsv("../data/processed_counts/subset_observations/sam_metadata.tsv")
-sam_count_matrix <- read_tsv("../data/processed_counts/subset_observations/sam_count_matrix.tsv")
+sam_metadata <- read_tsv(paste(data_in_path_prefix, "sam_metadata.tsv", sep=""))
+sam_count_matrix <- read_tsv(paste(data_in_path_prefix, "sam_count_matrix.tsv", sep=""))
 ```
 
 ## 3. Convert Data to Format Required for DESeq2
@@ -119,8 +126,10 @@ sam_dds <- DESeq(sam_dds_matrix)
 
 ```{r}
 plot_and_save_PCA <- function(rld, group, output_path) {
-  PCA_plot <- plotPCA(rld, intgroup = group) + theme_bw()
-  ggsave(output_path, plot = PCA_plot, width = 10, height = 10)
+  PCA_plot <- plotPCA(rld, intgroup = group) +
+    theme_bw() +
+    theme(aspect.ratio = 0.75)
+  ggsave(output_path, plot = PCA_plot, width = 6, height = 6)
   PCA_plot
 }
 ```
@@ -132,21 +141,21 @@ plot_and_save_PCA <- function(rld, group, output_path) {
 rep_rld <- vst(rep_dds)
 
 plot_and_save_PCA(rep_rld, "dpi",
-                  "../visualizations/DESeq2/replicates/pca_dpi.png")
+                  paste(viz_out_path_prefix, "replicates/pca_dpi.png", sep=""))
 plot_and_save_PCA(rep_rld, "infect",
-                  "../visualizations/DESeq2/replicates/pca_infect.png")
+                  paste(viz_out_path_prefix, "replicates/pca_infect.png", sep=""))
 plot_and_save_PCA(rep_rld, "sex",
-                  "../visualizations/DESeq2/replicates/pca_sex.png")
+                  paste(viz_out_path_prefix, "replicates/pca_sex.png", sep=""))
 plot_and_save_PCA(rep_rld, c("dpi", "infect"),
-                  "../visualizations/DESeq2/replicates/pca_dpi_infect.png")
+                  paste(viz_out_path_prefix, "replicates/pca_dpi_infect.png", sep=""))
 plot_and_save_PCA(rep_rld, c("dpi", "sex"),
-                  "../visualizations/DESeq2/replicates/pca_dpi_sex.png")
+                  paste(viz_out_path_prefix, "replicates/pca_dpi_sex.png", sep=""))
 plot_and_save_PCA(rep_rld, c("infect", "sex"),
-                  "../visualizations/DESeq2/replicates/pca_infect_sex.png")
+                  paste(viz_out_path_prefix, "replicates/pca_infect_sex.png", sep=""))
 plot_and_save_PCA(rep_rld, c("dpi", "infect", "sex"),
-                  "../visualizations/DESeq2/replicates/pca_dpi_infect_sex.png")
+                  paste(viz_out_path_prefix, "replicates/pca_dpi_infect_sex.png", sep=""))
 plot_and_save_PCA(rep_rld, "sname",
-                  "../visualizations/DESeq2/replicates/pca_sample.png")
+                  paste(viz_out_path_prefix, "replicates/pca_sample.png", sep=""))
 ```
 
 ### 5.2 By biological sample
@@ -156,19 +165,19 @@ plot_and_save_PCA(rep_rld, "sname",
 sam_rld <- vst(sam_dds)
 
 plot_and_save_PCA(sam_rld, "dpi",
-                  "../visualizations/DESeq2/samples/pca_dpi.png")
+                  paste(viz_out_path_prefix, "samples/pca_dpi.png", sep=""))
 plot_and_save_PCA(sam_rld, "infect",
-                  "../visualizations/DESeq2/samples/pca_infect.png")
+                  paste(viz_out_path_prefix, "samples/pca_infect.png", sep=""))
 plot_and_save_PCA(sam_rld, "sex",
-                  "../visualizations/DESeq2/samples/pca_sex.png")
+                  paste(viz_out_path_prefix, "samples/pca_sex.png", sep=""))
 plot_and_save_PCA(sam_rld, c("dpi", "infect"),
-                  "../visualizations/DESeq2/samples/pca_dpi_infect.png")
+                  paste(viz_out_path_prefix, "samples/pca_dpi_infect.png", sep=""))
 plot_and_save_PCA(sam_rld, c("dpi", "sex"),
-                  "../visualizations/DESeq2/samples/pca_dpi_sex.png")
+                  paste(viz_out_path_prefix, "samples/pca_dpi_sex.png", sep=""))
 plot_and_save_PCA(sam_rld, c("infect", "sex"),
-                  "../visualizations/DESeq2/samples/pca_infect_sex.png")
+                  paste(viz_out_path_prefix, "samples/pca_infect_sex.png", sep=""))
 plot_and_save_PCA(sam_rld, c("dpi", "infect", "sex"),
-                  "../visualizations/DESeq2/samples/pca_dpi_infect_sex.png")
+                  paste(viz_out_path_prefix, "samples/pca_dpi_infect_sex.png", sep=""))
 ```
 
 ## 6. Generate & Save Euclidean Distance Heatmaps
@@ -194,14 +203,14 @@ plot_and_save_heatmap <- function(rld, names_col, output_path) {
 
 ```{r}
 plot_and_save_heatmap(rep_rld, "sname",
-                      "../visualizations/DESeq2/replicates/euclid_heatmap.png")
+                      paste(viz_out_path_prefix, "replicates/euclid_heatmap.png", sep=""))
 ```
 
 ### 6.2 By biological sample
 
 ```{r}
 plot_and_save_heatmap(sam_rld, "readable_name",
-                      "../visualizations/DESeq2/samples/euclid_heatmap.png")
+                      paste(viz_out_path_prefix, "samples/euclid_heatmap.png", sep=""))
 ```
 
 ## 7. Further Analysis of Differentially Expressed Genes
@@ -239,11 +248,11 @@ rep_bot_downreg <- rep_res_final %>%
 
 # Write Results to file
 write_tsv(rep_res_final %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/rep_all_diff_expressed.tsv")
+          file = paste(data_out_path_prefix, "rep_all_diff_expressed.tsv", sep=""))
 write_tsv(rep_top_upreg %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/rep_top50_upreg.tsv")
+          file = paste(data_out_path_prefix, "rep_top50_upreg.tsv", sep=""))
 write_tsv(rep_bot_downreg %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/rep_bot50_downreg.tsv")
+          file = paste(data_out_path_prefix, "rep_all_diff_expressed.tsv", sep=""))
 ```
 
 ### 7.2 By biological sample
@@ -279,11 +288,11 @@ sam_bot_downreg <- sam_res_final %>%
 
 # Write Results to file
 write_tsv(sam_res_final %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/sam_all_diff_expressed.tsv")
+          file = paste(data_out_path_prefix, "sam_all_diff_expressed.tsv", sep=""))
 write_tsv(sam_top_upreg %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/sam_top50_upreg.tsv")
+          file = paste(data_out_path_prefix, "sam_top50_upreg.tsv", sep=""))
 write_tsv(sam_bot_downreg %>% rownames_to_column(var = "gene_id"),
-          file = "../data/DESeq2/sam_bot50_downreg.tsv")
+          file = paste(data_out_path_prefix, "sam_bot50_downreg.tsv", sep=""))
 ```
 
 ## 8. Generate & Save Downstream Figures
@@ -337,7 +346,7 @@ volcano_plot <- sam_res_plotting %>%
   theme_classic() +
   theme(legend.position = "bottom")
 
-ggsave("../visualizations/DESeq2/samples/summary_volcano.png",
+ggsave(paste(viz_out_path_prefix, "samples/summary_volcano.png", sep=""),
        plot = volcano_plot, width = 10, height = 6)
 
 volcano_plot
@@ -364,7 +373,7 @@ volcano_plot_labelled <- sam_res_plotting %>%
   theme_classic() +
   theme(legend.position = "none")
 
-ggsave("../visualizations/DESeq2/samples/labelled_volcano.png",
+ggsave(paste(viz_out_path_prefix, "samples/labelled_volcano.png", sep=""),
        plot = volcano_plot_labelled, width = 10, height = 6)
 
 volcano_plot_labelled
@@ -388,7 +397,7 @@ gene_count_plot <- sam_res_plotting %>%
   theme_classic() +
   theme(legend.position = "bottom")
 
-ggsave("../visualizations/DESeq2/samples/gene_counts_bar.png",
+ggsave(paste(viz_out_path_prefix, "samples/gene_counts_bar.png", sep=""),
        plot = gene_count_plot, width = 10, height = 10)
 
 gene_count_plot
@@ -418,7 +427,7 @@ top10_genes_plot <- top10_genes %>%
        y = expression(log[2]("Fold Change"))) +
   theme_classic()
 
-ggsave("../visualizations/DESeq2/samples/top_genes_bar.png",
+ggsave(paste(viz_out_path_prefix, "samples/top_genes_bar.png", sep=""),
        plot = top10_genes_plot, width = 10, height = 10)
 
 top10_genes_plot
@@ -446,7 +455,7 @@ bot10_genes_plot <- bot10_genes %>%
        y = expression(log[2]("Fold Change"))) +
   theme_classic()
 
-ggsave("../visualizations/DESeq2/samples/bot_genes_bar.png",
+ggsave(paste(viz_out_path_prefix, "samples/bot_genes_bar.png", sep=""),
        plot = bot10_genes_plot, width = 10, height = 10)
 
 bot10_genes_plot
@@ -479,7 +488,7 @@ joined_top10_genes_plot <- joined_top10 %>%
   theme_classic() +
   theme(legend.position = "bottom")
 
-ggsave("../visualizations/DESeq2/samples/joined_top_genes_bar.png",
+ggsave(paste(viz_out_path_prefix, "samples/joined_top_genes_bar.png", sep=""),
        plot = joined_top10_genes_plot, width = 10, height = 10)
 
 joined_top10_genes_plot
@@ -513,6 +522,6 @@ z_score_heatmap <- pheatmap(Z_top_genes,
                             fontsize_row = 10,
                             labels_col = readable_names)
 
-ggsave("../visualizations/DESeq2/samples/z_score_heatmap.png",
+ggsave(paste(viz_out_path_prefix, "samples/z_score_heatmap.png", sep=""),
        plot = z_score_heatmap, width = 12, height = 8)
 ```

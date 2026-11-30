@@ -1,7 +1,7 @@
 ---
 title: "go_enrichment"
 output: html_document
-author: "Alex Elbaz" "Zoey Qiu"
+author: "Alex Elbaz, Zoey Qiu"
 date: "2026-11-26"
 ---
 
@@ -30,7 +30,7 @@ geneUniverse <- names(geneID2GO)
 
 ```{r}
 # Load raw gene lists
-results <-read_tsv("../data/DESeq2/sam_all_diff_expressed.tsv")
+results <-read_tsv("../data/DESeq2/subset_observations/sam_all_diff_expressed.tsv")
 upreg <- results %>% filter(log2FoldChange >= 1)
 downreg <- results %>% filter(log2FoldChange <= -1)
 

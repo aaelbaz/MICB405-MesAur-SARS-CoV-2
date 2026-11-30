@@ -73,7 +73,7 @@ rank_by_xiao_pi <- function(input_tsv_path, basemean_min = 15, top_n = 5) {
 
 ```{r}
 # Load and rank data
-top5_bot5_pi_score_genes <- rank_by_xiao_pi("../data/DESeq2/sam_all_diff_expressed.tsv",
+top5_bot5_pi_score_genes <- rank_by_xiao_pi("../data/DESeq2/subset_observations/sam_all_diff_expressed.tsv",
                                             basemean_min = 20,
                                             top_n = 5)
 

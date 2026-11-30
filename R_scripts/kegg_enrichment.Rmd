@@ -40,7 +40,7 @@ kegg_map <- maua_raw %>%
 
 ```{r}
 # Load data + bind entrez IDs
-diff_expressed_genes <- read_tsv("../data/DESeq2/sam_all_diff_expressed.tsv") %>%
+diff_expressed_genes <- read_tsv("../data/DESeq2/subset_observations/sam_all_diff_expressed.tsv") %>%
   left_join(kegg_map, by = "gene_id") %>%
   mutate(entrez_id = if_else(is.na(entrez_id) & str_detect(gene_id, "^LOC[0-9]+$"),
                              str_remove(gene_id, "^LOC"),
@@ -121,7 +121,7 @@ ggsave("../visualizations/KEGG_enrichment/kegg_upreg_lolipop.png",
 kegg_downreg_df <- as.data.frame(kegg_downreg) %>%
   filter(category != "Human Diseases") %>%
   head(15) %>%
-  mutate(Direction = "DOWN",
+  mutate(Direction = "Down-regulated",
          GeneRatio_num = Count/DESize,
          Label = str_wrap(Description, 45))
 
@@ -154,7 +154,7 @@ ggsave("../visualizations/KEGG_enrichment/kegg_downreg_lolipop.png",
 ```{r}
 # Join up- and down-regulated KEGG Terms
 kegg_joined_df <- bind_rows(kegg_downreg_df, kegg_upreg_df) %>%
-  mutate(Direction = factor(Direction, levels = c("DOWN", "UP")),
+  mutate(Direction = factor(Direction, levels = c("Down-regulated", "Up-regulated")),
          Label = fct_reorder(Label, GeneRatio_num, .fun = max))
 
 # Plot
@@ -166,7 +166,7 @@ kegg_joined_plot <- kegg_joined_df %>%
   facet_grid(. ~ Direction) +
   labs(x = "Gene Ratio",
        y = "KEGG Term",
-       color = "p-value",
+       color = "Adjusted p-value",
        size  = "Gene Count") +
   theme_classic() +
   theme(axis.text.y = element_text(color = "black", size = 9),

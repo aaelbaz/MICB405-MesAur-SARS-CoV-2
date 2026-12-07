@@ -1,0 +1,5 @@
+           Time    Speed        Read     Read   Mapped   Mapped   Mapped   Mapped Unmapped Unmapped Unmapped Unmapped
+                    M/hr      number   length   unique   length   MMrate    multi   multi+       MM    short    other
+Nov 01 04:28:26    401.2     6686808      302    69.6%    293.1     0.3%    18.2%     0.0%     0.0%    12.1%     0.0%
+Nov 01 04:29:26    408.3    13609518      302    69.7%    293.1     0.3%    18.2%     0.0%     0.0%    12.1%     0.0%
+ALL DONE!

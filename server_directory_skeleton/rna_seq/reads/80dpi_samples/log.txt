@@ -1,0 +1,64 @@
+ERR14210224 download complete: zipping fastq files
+ERR14210224 gzipping complete
+ERR14210225 download complete: zipping fastq files
+ERR14210225 gzipping complete
+ERR14210226 download complete: zipping fastq files
+ERR14210226 gzipping complete
+ERR14210227 download complete: zipping fastq files
+ERR14210227 gzipping complete
+ERR14210228 download complete: zipping fastq files
+ERR14210228 gzipping complete
+ERR14210229 download complete: zipping fastq files
+ERR14210229 gzipping complete
+ERR14210230 download complete: zipping fastq files
+ERR14210230 gzipping complete
+ERR14210231 download complete: zipping fastq files
+ERR14210231 gzipping complete
+ERR14210232 download complete: zipping fastq files
+ERR14210232 gzipping complete
+ERR14210233 download complete: zipping fastq files
+ERR14210233 gzipping complete
+ERR14210234 download complete: zipping fastq files
+ERR14210234 gzipping complete
+ERR14210235 download complete: zipping fastq files
+ERR14210235 gzipping complete
+ERR14210236 download complete: zipping fastq files
+ERR14210236 gzipping complete
+ERR14210237 download complete: zipping fastq files
+ERR14210237 gzipping complete
+ERR14210238 download complete: zipping fastq files
+ERR14210238 gzipping complete
+ERR14210239 download complete: zipping fastq files
+ERR14210239 gzipping complete
+ERR14210240 download complete: zipping fastq files
+ERR14210240 gzipping complete
+ERR14210241 download complete: zipping fastq files
+ERR14210241 gzipping complete
+ERR14210242 download complete: zipping fastq files
+ERR14210242 gzipping complete
+ERR14210243 download complete: zipping fastq files
+ERR14210243 gzipping complete
+ERR14210244 download complete: zipping fastq files
+ERR14210244 gzipping complete
+ERR14210245 download complete: zipping fastq files
+ERR14210245 gzipping complete
+ERR14210246 download complete: zipping fastq files
+ERR14210246 gzipping complete
+ERR14210247 download complete: zipping fastq files
+ERR14210247 gzipping complete
+ERR14210248 download complete: zipping fastq files
+ERR14210248 gzipping complete
+ERR14210249 download complete: zipping fastq files
+ERR14210249 gzipping complete
+ERR14210250 download complete: zipping fastq files
+ERR14210250 gzipping complete
+ERR14210251 download complete: zipping fastq files
+ERR14210251 gzipping complete
+ERR14210252 download complete: zipping fastq files
+ERR14210252 gzipping complete
+ERR14210253 download complete: zipping fastq files
+ERR14210253 gzipping complete
+ERR14210254 download complete: zipping fastq files
+ERR14210254 gzipping complete
+ERR14210255 download complete: zipping fastq files
+ERR14210255 gzipping complete

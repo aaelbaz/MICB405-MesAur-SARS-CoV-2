@@ -1,0 +1,197 @@
+G10_F_mock-17_S6 - ERR14210200: Starting alignment
+G10_F_mock-17_S6 - ERR14210200: Alignment completed
+G10_F_mock-17_S6 - ERR14210200: Copying read counts
+G10_F_mock-17_S6 - ERR14210200: Read counts copied
+G10_F_mock-17_S6 - ERR14210201: Starting alignment
+G10_F_mock-17_S6 - ERR14210201: Alignment completed
+G10_F_mock-17_S6 - ERR14210201: Copying read counts
+G10_F_mock-17_S6 - ERR14210201: Read counts copied
+G10_F_mock-17_S6 - ERR14210202: Starting alignment
+G10_F_mock-17_S6 - ERR14210202: Alignment completed
+G10_F_mock-17_S6 - ERR14210202: Copying read counts
+G10_F_mock-17_S6 - ERR14210202: Read counts copied
+G11_M_mock-20_S8 - ERR14210203: Starting alignment
+G11_M_mock-20_S8 - ERR14210203: Alignment completed
+G11_M_mock-20_S8 - ERR14210203: Copying read counts
+G11_M_mock-20_S8 - ERR14210203: Read counts copied
+G11_M_mock-20_S8 - ERR14210204: Starting alignment
+G11_M_mock-20_S8 - ERR14210204: Alignment completed
+G11_M_mock-20_S8 - ERR14210204: Copying read counts
+G11_M_mock-20_S8 - ERR14210204: Read counts copied
+G11_M_mock-20_S8 - ERR14210205: Starting alignment
+G11_M_mock-20_S8 - ERR14210205: Alignment completed
+G11_M_mock-20_S8 - ERR14210205: Copying read counts
+G11_M_mock-20_S8 - ERR14210205: Read counts copied
+G12_F_mock-23_S10 - ERR14210206: Starting alignment
+G12_F_mock-23_S10 - ERR14210206: Alignment completed
+G12_F_mock-23_S10 - ERR14210206: Copying read counts
+G12_F_mock-23_S10 - ERR14210206: Read counts copied
+G12_F_mock-23_S10 - ERR14210207: Starting alignment
+G12_F_mock-23_S10 - ERR14210207: Alignment completed
+G12_F_mock-23_S10 - ERR14210207: Copying read counts
+G12_F_mock-23_S10 - ERR14210207: Read counts copied
+G12_F_mock-23_S10 - ERR14210208: Starting alignment
+G12_F_mock-23_S10 - ERR14210208: Alignment completed
+G12_F_mock-23_S10 - ERR14210208: Copying read counts
+G12_F_mock-23_S10 - ERR14210208: Read counts copied
+G13_M_cov-62_S12 - ERR14210209: Starting alignment
+G13_M_cov-62_S12 - ERR14210209: Alignment completed
+G13_M_cov-62_S12 - ERR14210209: Copying read counts
+G13_M_cov-62_S12 - ERR14210209: Read counts copied
+G13_M_cov-62_S12 - ERR14210210: Starting alignment
+G13_M_cov-62_S12 - ERR14210210: Alignment completed
+G13_M_cov-62_S12 - ERR14210210: Copying read counts
+G13_M_cov-62_S12 - ERR14210210: Read counts copied
+G13_M_cov-62_S12 - ERR14210211: Starting alignment
+G13_M_cov-62_S12 - ERR14210211: Alignment completed
+G13_M_cov-62_S12 - ERR14210211: Copying read counts
+G13_M_cov-62_S12 - ERR14210211: Read counts copied
+G14_F_cov-67_S14 - ERR14210212: Starting alignment
+G14_F_cov-67_S14 - ERR14210212: Alignment completed
+G14_F_cov-67_S14 - ERR14210212: Copying read counts
+G14_F_cov-67_S14 - ERR14210212: Read counts copied
+G14_F_cov-67_S14 - ERR14210213: Starting alignment
+G14_F_cov-67_S14 - ERR14210213: Alignment completed
+G14_F_cov-67_S14 - ERR14210213: Copying read counts
+G14_F_cov-67_S14 - ERR14210213: Read counts copied
+G14_F_cov-67_S14 - ERR14210214: Starting alignment
+G14_F_cov-67_S14 - ERR14210214: Alignment completed
+G14_F_cov-67_S14 - ERR14210214: Copying read counts
+G14_F_cov-67_S14 - ERR14210214: Read counts copied
+G15_M_mock-72_S16 - ERR14210215: Starting alignment
+G15_M_mock-72_S16 - ERR14210215: Alignment completed
+G15_M_mock-72_S16 - ERR14210215: Copying read counts
+G15_M_mock-72_S16 - ERR14210215: Read counts copied
+G15_M_mock-72_S16 - ERR14210216: Starting alignment
+G15_M_mock-72_S16 - ERR14210216: Alignment completed
+G15_M_mock-72_S16 - ERR14210216: Copying read counts
+G15_M_mock-72_S16 - ERR14210216: Read counts copied
+G15_M_mock-72_S16 - ERR14210217: Starting alignment
+G15_M_mock-72_S16 - ERR14210217: Alignment completed
+G15_M_mock-72_S16 - ERR14210217: Copying read counts
+G15_M_mock-72_S16 - ERR14210217: Read counts copied
+G16_F_mock-77_S18 - ERR14210218: Starting alignment
+G16_F_mock-77_S18 - ERR14210218: Alignment completed
+G16_F_mock-77_S18 - ERR14210218: Copying read counts
+G16_F_mock-77_S18 - ERR14210218: Read counts copied
+G16_F_mock-77_S18 - ERR14210219: Starting alignment
+G16_F_mock-77_S18 - ERR14210219: Alignment completed
+G16_F_mock-77_S18 - ERR14210219: Copying read counts
+G16_F_mock-77_S18 - ERR14210219: Read counts copied
+G16_F_mock-77_S18 - ERR14210220: Starting alignment
+G16_F_mock-77_S18 - ERR14210220: Alignment completed
+G16_F_mock-77_S18 - ERR14210220: Copying read counts
+G16_F_mock-77_S18 - ERR14210220: Read counts copied
+G1_F_cov-11_S2 - ERR14210173: Starting alignment
+G1_F_cov-11_S2 - ERR14210173: Alignment completed
+G1_F_cov-11_S2 - ERR14210173: Copying read counts
+G1_F_cov-11_S2 - ERR14210173: Read counts copied
+G1_F_cov-11_S2 - ERR14210174: Starting alignment
+G1_F_cov-11_S2 - ERR14210174: Alignment completed
+G1_F_cov-11_S2 - ERR14210174: Copying read counts
+G1_F_cov-11_S2 - ERR14210174: Read counts copied
+G1_F_cov-11_S2 - ERR14210175: Starting alignment
+G1_F_cov-11_S2 - ERR14210175: Alignment completed
+G1_F_cov-11_S2 - ERR14210175: Copying read counts
+G1_F_cov-11_S2 - ERR14210175: Read counts copied
+G2_M_cov-137_S26 - ERR14210176: Starting alignment
+G2_M_cov-137_S26 - ERR14210176: Alignment completed
+G2_M_cov-137_S26 - ERR14210176: Copying read counts
+G2_M_cov-137_S26 - ERR14210176: Read counts copied
+G2_M_cov-137_S26 - ERR14210177: Starting alignment
+G2_M_cov-137_S26 - ERR14210177: Alignment completed
+G2_M_cov-137_S26 - ERR14210177: Copying read counts
+G2_M_cov-137_S26 - ERR14210177: Read counts copied
+G2_M_cov-137_S26 - ERR14210178: Starting alignment
+G2_M_cov-137_S26 - ERR14210178: Alignment completed
+G2_M_cov-137_S26 - ERR14210178: Copying read counts
+G2_M_cov-137_S26 - ERR14210178: Read counts copied
+G3_M_cov-138_S27 - ERR14210179: Starting alignment
+G3_M_cov-138_S27 - ERR14210179: Alignment completed
+G3_M_cov-138_S27 - ERR14210179: Copying read counts
+G3_M_cov-138_S27 - ERR14210179: Read counts copied
+G3_M_cov-138_S27 - ERR14210180: Starting alignment
+G3_M_cov-138_S27 - ERR14210180: Alignment completed
+G3_M_cov-138_S27 - ERR14210180: Copying read counts
+G3_M_cov-138_S27 - ERR14210180: Read counts copied
+G3_M_cov-138_S27 - ERR14210181: Starting alignment
+G3_M_cov-138_S27 - ERR14210181: Alignment completed
+G3_M_cov-138_S27 - ERR14210181: Copying read counts
+G3_M_cov-138_S27 - ERR14210181: Read counts copied
+G4_M_cov-139_S28 - ERR14210182: Starting alignment
+G4_M_cov-139_S28 - ERR14210182: Alignment completed
+G4_M_cov-139_S28 - ERR14210182: Copying read counts
+G4_M_cov-139_S28 - ERR14210182: Read counts copied
+G4_M_cov-139_S28 - ERR14210183: Starting alignment
+G4_M_cov-139_S28 - ERR14210183: Alignment completed
+G4_M_cov-139_S28 - ERR14210183: Copying read counts
+G4_M_cov-139_S28 - ERR14210183: Read counts copied
+G4_M_cov-139_S28 - ERR14210184: Starting alignment
+G4_M_cov-139_S28 - ERR14210184: Alignment completed
+G4_M_cov-139_S28 - ERR14210184: Copying read counts
+G4_M_cov-139_S28 - ERR14210184: Read counts copied
+G5_M_cov-140_S29 - ERR14210185: Starting alignment
+G5_M_cov-140_S29 - ERR14210185: Alignment completed
+G5_M_cov-140_S29 - ERR14210185: Copying read counts
+G5_M_cov-140_S29 - ERR14210185: Read counts copied
+G5_M_cov-140_S29 - ERR14210186: Starting alignment
+G5_M_cov-140_S29 - ERR14210186: Alignment completed
+G5_M_cov-140_S29 - ERR14210186: Copying read counts
+G5_M_cov-140_S29 - ERR14210186: Read counts copied
+G5_M_cov-140_S29 - ERR14210187: Starting alignment
+G5_M_cov-140_S29 - ERR14210187: Alignment completed
+G5_M_cov-140_S29 - ERR14210187: Copying read counts
+G5_M_cov-140_S29 - ERR14210187: Read counts copied
+G6_F_cov-141_S30 - ERR14210188: Starting alignment
+G6_F_cov-141_S30 - ERR14210188: Alignment completed
+G6_F_cov-141_S30 - ERR14210188: Copying read counts
+G6_F_cov-141_S30 - ERR14210188: Read counts copied
+G6_F_cov-141_S30 - ERR14210189: Starting alignment
+G6_F_cov-141_S30 - ERR14210189: Alignment completed
+G6_F_cov-141_S30 - ERR14210189: Copying read counts
+G6_F_cov-141_S30 - ERR14210189: Read counts copied
+G6_F_cov-141_S30 - ERR14210190: Starting alignment
+G6_F_cov-141_S30 - ERR14210190: Alignment completed
+G6_F_cov-141_S30 - ERR14210190: Copying read counts
+G6_F_cov-141_S30 - ERR14210190: Read counts copied
+G7_F_cov-143_S31 - ERR14210191: Starting alignment
+G7_F_cov-143_S31 - ERR14210191: Alignment completed
+G7_F_cov-143_S31 - ERR14210191: Copying read counts
+G7_F_cov-143_S31 - ERR14210191: Read counts copied
+G7_F_cov-143_S31 - ERR14210192: Starting alignment
+G7_F_cov-143_S31 - ERR14210192: Alignment completed
+G7_F_cov-143_S31 - ERR14210192: Copying read counts
+G7_F_cov-143_S31 - ERR14210192: Read counts copied
+G7_F_cov-143_S31 - ERR14210193: Starting alignment
+G7_F_cov-143_S31 - ERR14210193: Alignment completed
+G7_F_cov-143_S31 - ERR14210193: Copying read counts
+G7_F_cov-143_S31 - ERR14210193: Read counts copied
+G8_F_cov-144_S32 - ERR14210194: Starting alignment
+G8_F_cov-144_S32 - ERR14210194: Alignment completed
+G8_F_cov-144_S32 - ERR14210194: Copying read counts
+G8_F_cov-144_S32 - ERR14210194: Read counts copied
+G8_F_cov-144_S32 - ERR14210195: Starting alignment
+G8_F_cov-144_S32 - ERR14210195: Alignment completed
+G8_F_cov-144_S32 - ERR14210195: Copying read counts
+G8_F_cov-144_S32 - ERR14210195: Read counts copied
+G8_F_cov-144_S32 - ERR14210196: Starting alignment
+G8_F_cov-144_S32 - ERR14210196: Alignment completed
+G8_F_cov-144_S32 - ERR14210196: Copying read counts
+G8_F_cov-144_S32 - ERR14210196: Read counts copied
+G9_M_mock-14_S4 - ERR14210197: Starting alignment
+G9_M_mock-14_S4 - ERR14210197: Alignment completed
+G9_M_mock-14_S4 - ERR14210197: Copying read counts
+G9_M_mock-14_S4 - ERR14210197: Read counts copied
+G9_M_mock-14_S4 - ERR14210198: Starting alignment
+G9_M_mock-14_S4 - ERR14210197: Starting alignment
+G9_M_mock-14_S4 - ERR14210197: Alignment completed
+G9_M_mock-14_S4 - ERR14210197: Copying read counts
+G9_M_mock-14_S4 - ERR14210197: Read counts copied
+G9_M_mock-14_S4 - ERR14210198: Starting alignment
+G9_M_mock-14_S4 - ERR14210198: Alignment completed
+G9_M_mock-14_S4 - ERR14210198: Copying read counts
+G9_M_mock-14_S4 - ERR14210198: Read counts copied
+G9_M_mock-14_S4 - ERR14210199: Starting alignment
+G9_M_mock-14_S4 - ERR14210199: Alignment completed
+G9_M_mock-14_S4 - ERR14210199: Copying read counts
+G9_M_mock-14_S4 - ERR14210199: Read counts copied

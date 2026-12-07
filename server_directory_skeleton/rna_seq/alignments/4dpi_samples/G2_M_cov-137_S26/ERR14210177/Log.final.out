@@ -1,0 +1,37 @@
+                                 Started job on |	Oct 31 20:48:42
+                             Started mapping on |	Oct 31 20:48:50
+                                    Finished on |	Oct 31 20:49:58
+       Mapping speed, Million of reads per hour |	1234.98
+
+                          Number of input reads |	23327448
+                      Average input read length |	75
+                                    UNIQUE READS:
+                   Uniquely mapped reads number |	19876931
+                        Uniquely mapped reads % |	85.21%
+                          Average mapped length |	75.28
+                       Number of splices: Total |	3338540
+            Number of splices: Annotated (sjdb) |	3293650
+                       Number of splices: GT/AG |	3294173
+                       Number of splices: GC/AG |	27742
+                       Number of splices: AT/AC |	3484
+               Number of splices: Non-canonical |	13141
+                      Mismatch rate per base, % |	0.29%
+                         Deletion rate per base |	0.01%
+                        Deletion average length |	1.44
+                        Insertion rate per base |	0.00%
+                       Insertion average length |	1.32
+                             MULTI-MAPPING READS:
+        Number of reads mapped to multiple loci |	3283614
+             % of reads mapped to multiple loci |	14.08%
+        Number of reads mapped to too many loci |	29642
+             % of reads mapped to too many loci |	0.13%
+                                  UNMAPPED READS:
+  Number of reads unmapped: too many mismatches |	0
+       % of reads unmapped: too many mismatches |	0.00%
+            Number of reads unmapped: too short |	104068
+                 % of reads unmapped: too short |	0.45%
+                Number of reads unmapped: other |	33193
+                     % of reads unmapped: other |	0.14%
+                                  CHIMERIC READS:
+                       Number of chimeric reads |	0
+                            % of chimeric reads |	0.00%

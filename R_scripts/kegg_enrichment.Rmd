@@ -9,11 +9,18 @@ author: "Erjun Shen"
 
 This analysis builds on the prior GO Enrichment by examining KEGG terms instead, acquiring some more specific gene pathway information.
 
-## 1. Load Libraries
+## 1. Load Libraries & File I/O Paths
 
 ```{r}
 library(tidyverse)
 library(clusterProfiler)
+
+# Rather than duplicating code to conduct the same analysis on different source data,
+# this script instead defines the following paths which can simply be altered to point
+# to different source and ouput directories to conduct the analysis on different source data.
+data_in_path_prefix <- "../data/interaction/DESeq2/subset_observations/"
+data_out_path_prefix <- "../data/interaction/KEGG_enrichment/"
+viz_out_path_prefix <- "../visualizations/interaction/KEGG_enrichment/"
 ```
 
 ## 2. Load KEGG Terms
@@ -40,7 +47,8 @@ kegg_map <- maua_raw %>%
 
 ```{r}
 # Load data + bind entrez IDs
-diff_expressed_genes <- read_tsv("../data/DESeq2/subset_observations/sam_all_diff_expressed.tsv") %>%
+diff_expressed_genes <- read_tsv(paste(data_in_path_prefix,
+                                       "sam_all_diff_expressed.tsv", sep = "")) %>%
   left_join(kegg_map, by = "gene_id") %>%
   mutate(entrez_id = if_else(is.na(entrez_id) & str_detect(gene_id, "^LOC[0-9]+$"),
                              str_remove(gene_id, "^LOC"),
@@ -74,9 +82,9 @@ kegg_downreg <- enrichKEGG(gene = downreg_entrez,
 
 # Save KEGG enrichment data
 write_tsv(as.data.frame(kegg_upreg),
-          "../data/KEGG_enrichment/kegg_upreg.tsv")
+          paste(data_out_path_prefix, "kegg_upreg.tsv", sep = ""))
 write_tsv(as.data.frame(kegg_downreg),
-          "../data/KEGG_enrichment/kegg_downreg.tsv")
+          paste(data_out_path_prefix, "kegg_downreg.tsv", sep = ""))
 ```
 
 ## 4. Visualize Significant Up-regulated KEGG Terms
@@ -110,7 +118,7 @@ kegg_upreg_plot <- kegg_upreg_df %>%
 
 kegg_upreg_plot
 
-ggsave("../visualizations/KEGG_enrichment/kegg_upreg_lolipop.png",
+ggsave(paste(viz_out_path_prefix, "kegg_upreg_lolipop.png", sep = ""),
        plot = kegg_upreg_plot, width = 8, height = 8)
 ```
 
@@ -145,7 +153,8 @@ kegg_downreg_plot <- kegg_downreg_df %>%
 
 kegg_downreg_plot
 
-ggsave("../visualizations/KEGG_enrichment/kegg_downreg_lolipop.png",
+
+ggsave(paste(viz_out_path_prefix, "kegg_downreg_lolipop.png", sep = ""),
        plot = kegg_downreg_plot, width = 8, height = 8)
 ```
 
@@ -177,6 +186,8 @@ kegg_joined_plot <- kegg_joined_df %>%
 
 kegg_joined_plot
 
-ggsave("../visualizations/KEGG_enrichment/kegg_joined_bubble.png",
+
+
+ggsave(paste(viz_out_path_prefix, "kegg_joined_bubble.png", sep = ""),
        plot = kegg_joined_plot, width = 10.5, height = 7.5, dpi = 300)
 ```

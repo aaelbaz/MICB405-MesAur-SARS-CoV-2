@@ -72,8 +72,8 @@ sam_count_matrix <- as.matrix(sam_count_matrix)
 sam_metadata <- sam_metadata %>%
   mutate(group = sapply(str_split(sname, "-"), function(x) x[[1]][1])) %>%
   mutate(readable_name = paste(dpi, "dpi", " ",
-                               if_else(sex == "F", "female", "male"), " ",
-                               if_else(infect == "cov", "infected", "mock"),
+                               if_else(infect == "cov", "infected", "mock"), " ",
+                               if_else(sex == "F", "female", "male"),
                                " (", group, ")", sep = "")) %>%
   select(-group)
 
@@ -306,18 +306,35 @@ sam_res_plotting <- sam_res_final %>%
   rownames_to_column(var = "gene_id")
 
 # Top 10 genes with the lowest p-values
-top_genes <- sam_res_plotting %>%
+top_genes_padj <- sam_res_plotting %>%
   arrange(padj) %>%
   head(n = 10) %>%
   dplyr::select(gene_id) %>%
   pull()
+
+# Top 10 genes with largest |log2FoldChange| (5 highest, 5 lowest)
+top_genes_l2fc_up <- sam_res_plotting %>%
+  arrange(desc(log2FoldChange)) %>%
+  head(n = 5) %>%
+  dplyr::select(gene_id) %>%
+  pull()
+top_genes_l2fc_down <- sam_res_plotting %>%
+  arrange(log2FoldChange) %>%
+  head(n = 5) %>%
+  dplyr::select(gene_id) %>%
+  pull()
+
+top_genes_l2fc <- c(top_genes_l2fc_up, top_genes_l2fc_down)
+
 
 # Add all fields we may want to use for generating plots
 sam_res_plotting <- sam_res_plotting %>%
   mutate(reg_label = case_when(padj < 0.05 & log2FoldChange >= 1 ~ "Up-regulated",
                                padj < 0.05 & log2FoldChange <= -1 ~ "Down-regulated",
                                TRUE ~ "Non-significant")) %>%
-  mutate(annotation = case_when(gene_id %in% top_genes ~ "GOI", TRUE ~ "normal")) %>%
+  mutate(annotation = case_when(gene_id %in% top_genes_padj ~ "GOI_padj",
+                                gene_id %in% top_genes_l2fc ~ "GOI_l2fc",
+                                TRUE ~ "normal")) %>%
   mutate(l2fc_bin = case_when(abs(log2FoldChange) >= 5 ~ "≥5",
                               abs(log2FoldChange) >= 4 ~ "4",
                               abs(log2FoldChange) >= 3 ~ "3",
@@ -339,10 +356,12 @@ volcano_plot <- sam_res_plotting %>%
   geom_vline(xintercept = c(-1, 1), linetype = "dashed", color = "#333333") +
   scale_color_manual(values = c("Down-regulated" = "#3B82F6",
                                 "Non-significant" = "#333333",
-                                "Up-regulated"= "#EF4444")) +
+                                "Up-regulated"= "#EF4444"),
+                     guide = "none") +
   labs(x = expression(log[2]("Fold Change")),
        y = expression(-log[10]("Adjusted p-value")),
        color = "") +
+  scale_x_continuous(limits = c(-10, 7)) +
   theme_classic() +
   theme(legend.position = "bottom")
 
@@ -352,16 +371,16 @@ ggsave(paste(viz_out_path_prefix, "samples/summary_volcano.png", sep=""),
 volcano_plot
 ```
 
-### 8.2 Top Genes Labelled Volcano Plot
+### 8.2 Top Genes (by adjusted p-value) Labelled Volcano Plot
 
 ```{r}
-volcano_plot_labelled <- sam_res_plotting %>%
+volcano_plot_labelled_padj <- sam_res_plotting %>%
   ggplot(aes(x = log2FoldChange, y = -log10(padj), color = annotation)) + 
   geom_point() +
-  scale_color_manual(values = c("red", "grey80")) +
+  scale_color_manual(values = c("grey80", "red", "grey80")) +
   geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey60") +
   geom_vline(xintercept = c(-1, 1), linetype = "dashed", colour = "grey60") +
-  geom_text_repel(data = filter(sam_res_plotting, annotation == "GOI"),
+  geom_text_repel(data = filter(sam_res_plotting, annotation == "GOI_padj"),
                   aes(label = gene_id),
                   colour = "red",
                   size = 3.25,
@@ -370,13 +389,43 @@ volcano_plot_labelled <- sam_res_plotting %>%
   labs(x = expression(log[2]("Fold Change")),
        y = expression(-log[10]("Adjusted p-value")),
        color = "Differential Expression") +
+  scale_x_continuous(limits = c(-10, 7)) +
   theme_classic() +
   theme(legend.position = "none")
 
-ggsave(paste(viz_out_path_prefix, "samples/labelled_volcano.png", sep=""),
-       plot = volcano_plot_labelled, width = 10, height = 6)
+ggsave(paste(viz_out_path_prefix, "samples/labelled_padj_volcano.png", sep=""),
+       plot = volcano_plot_labelled_padj, width = 10, height = 6)
 
-volcano_plot_labelled
+volcano_plot_labelled_padj
+```
+
+### 8.3 Top Genes (by log2FoldChange) Labelled Volcano Plot
+
+```{r}
+volcano_plot_labelled_l2fc <- sam_res_plotting %>%
+  ggplot(aes(x = log2FoldChange, y = -log10(padj), color = annotation)) + 
+  geom_point() +
+  scale_color_manual(values = c("red", "grey80", "grey80")) +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey60") +
+  geom_vline(xintercept = c(-1, 1), linetype = "dashed", colour = "grey60") +
+  geom_text_repel(data = filter(sam_res_plotting, annotation == "GOI_l2fc"),
+                  aes(label = gene_id),
+                  colour = "red",
+                  size = 3,
+                  max.overlaps = Inf,
+                  min.segment.length = 0,
+                  force = 4) +
+  labs(x = expression(log[2]("Fold Change")),
+       y = expression(-log[10]("Adjusted p-value")),
+       color = "Differential Expression") +
+  scale_x_continuous(limits = c(-10, 7)) +
+  theme_classic() +
+  theme(legend.position = "none")
+
+ggsave(paste(viz_out_path_prefix, "samples/labelled_l2fc_volcano.png", sep=""),
+       plot = volcano_plot_labelled_l2fc, width = 10, height = 6)
+
+volcano_plot_labelled_l2fc
 ```
 
 ### 8.3 Gene Count Bar Plot by Log2FoldChange Bins & Regulation Direction
@@ -499,13 +548,16 @@ joined_top10_genes_plot
 ```{r}
 # Generate Z-Scores
 vsd <- vst(sam_dds)
-readable_names <- vsd@colData@listData[["readable_name"]]
+readable_names <- vsd@colData@listData[["readable_name"]] %>% sort()
 
 vsd <- assay(vsd)
 Z <- t(scale(t(vsd)))
 
-# Extract row indices of the rows with the highest variation
-top_var_genes <- rowVars(vsd) %>% 
+#sam_res_final
+# Extract row indices of the rows with the highest variation that are also significantly
+# differentially expressed genes
+top_var_genes <- rowVars(vsd)
+top_var_genes <- top_var_genes[names(top_var_genes) %in% rownames(sam_res_filt)] %>%
   order(decreasing = TRUE) %>% 
   head(20) 
 
@@ -515,11 +567,17 @@ Z_top_genes <- Z[top_var_genes,]
 # Plot
 colours <- colorRampPalette(rev(brewer.pal(9, "RdBu")))(255)
 
+
+cols <- sapply(str_split(readable_names, " "), function (x) {paste0(x[[1]], "_", x[[2]])})
+groups <- data.frame("Time_Point" = cols)
+rownames(groups) <- colnames(Z_top_genes)
+
 z_score_heatmap <- pheatmap(Z_top_genes,
                             col = colours,
                             angle_col = 45,
                             fontsize_col = 10,
                             fontsize_row = 10,
+                            annotation_col = groups,
                             labels_col = readable_names)
 
 ggsave(paste(viz_out_path_prefix, "samples/z_score_heatmap.png", sep=""),

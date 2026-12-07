@@ -1,0 +1,128 @@
+G10_M_cov-48_80CoVsalM2 - ERR14210242: Starting alignment
+G10_M_cov-48_80CoVsalM2 - ERR14210242: Alignment completed
+G10_M_cov-48_80CoVsalM2 - ERR14210242: Copying read counts
+G10_M_cov-48_80CoVsalM2 - ERR14210242: Read counts copied
+G10_M_cov-48_80CoVsalM2 - ERR14210243: Starting alignment
+G10_M_cov-48_80CoVsalM2 - ERR14210243: Alignment completed
+G10_M_cov-48_80CoVsalM2 - ERR14210243: Copying read counts
+G10_M_cov-48_80CoVsalM2 - ERR14210243: Read counts copied
+G11_M_cov-49_80CoVsalM3 - ERR14210244: Starting alignment
+G11_M_cov-49_80CoVsalM3 - ERR14210244: Alignment completed
+G11_M_cov-49_80CoVsalM3 - ERR14210244: Copying read counts
+G11_M_cov-49_80CoVsalM3 - ERR14210244: Read counts copied
+G11_M_cov-49_80CoVsalM3 - ERR14210245: Starting alignment
+G11_M_cov-49_80CoVsalM3 - ERR14210245: Alignment completed
+G11_M_cov-49_80CoVsalM3 - ERR14210245: Copying read counts
+G11_M_cov-49_80CoVsalM3 - ERR14210245: Read counts copied
+G12_M_cov-50_80CoVsalM4 - ERR14210246: Starting alignment
+G12_M_cov-50_80CoVsalM4 - ERR14210246: Alignment completed
+G12_M_cov-50_80CoVsalM4 - ERR14210246: Copying read counts
+G12_M_cov-50_80CoVsalM4 - ERR14210246: Read counts copied
+G12_M_cov-50_80CoVsalM4 - ERR14210247: Starting alignment
+G12_M_cov-50_80CoVsalM4 - ERR14210247: Alignment completed
+G12_M_cov-50_80CoVsalM4 - ERR14210247: Copying read counts
+G12_M_cov-50_80CoVsalM4 - ERR14210247: Read counts copied
+G13_F_cov-51_80CoVsalF1 - ERR14210248: Starting alignment
+G13_F_cov-51_80CoVsalF1 - ERR14210248: Alignment completed
+G13_F_cov-51_80CoVsalF1 - ERR14210248: Copying read counts
+G13_F_cov-51_80CoVsalF1 - ERR14210248: Read counts copied
+G13_F_cov-51_80CoVsalF1 - ERR14210249: Starting alignment
+G13_F_cov-51_80CoVsalF1 - ERR14210249: Alignment completed
+G13_F_cov-51_80CoVsalF1 - ERR14210249: Copying read counts
+G13_F_cov-51_80CoVsalF1 - ERR14210249: Read counts copied
+G14_F_cov-52_80CoVsalF2 - ERR14210250: Starting alignment
+G14_F_cov-52_80CoVsalF2 - ERR14210250: Alignment completed
+G14_F_cov-52_80CoVsalF2 - ERR14210250: Copying read counts
+G14_F_cov-52_80CoVsalF2 - ERR14210250: Read counts copied
+G14_F_cov-52_80CoVsalF2 - ERR14210251: Starting alignment
+G14_F_cov-52_80CoVsalF2 - ERR14210251: Alignment completed
+G14_F_cov-52_80CoVsalF2 - ERR14210251: Copying read counts
+G14_F_cov-52_80CoVsalF2 - ERR14210251: Read counts copied
+G15_F_cov-53_80CoVsalF3 - ERR14210252: Starting alignment
+G15_F_cov-53_80CoVsalF3 - ERR14210252: Alignment completed
+G15_F_cov-53_80CoVsalF3 - ERR14210252: Copying read counts
+G15_F_cov-53_80CoVsalF3 - ERR14210252: Read counts copied
+G15_F_cov-53_80CoVsalF3 - ERR14210253: Starting alignment
+G15_F_cov-53_80CoVsalF3 - ERR14210253: Alignment completed
+G15_F_cov-53_80CoVsalF3 - ERR14210253: Copying read counts
+G15_F_cov-53_80CoVsalF3 - ERR14210253: Read counts copied
+G16_F_cov-54_80CoVsalF4 - ERR14210254: Starting alignment
+G16_F_cov-54_80CoVsalF4 - ERR14210254: Alignment completed
+G16_F_cov-54_80CoVsalF4 - ERR14210254: Copying read counts
+G16_F_cov-54_80CoVsalF4 - ERR14210254: Read counts copied
+G16_F_cov-54_80CoVsalF4 - ERR14210255: Starting alignment
+G16_F_cov-54_80CoVsalF4 - ERR14210255: Alignment completed
+G16_F_cov-54_80CoVsalF4 - ERR14210255: Copying read counts
+G16_F_cov-54_80CoVsalF4 - ERR14210255: Read counts copied
+G1_M_mock-31_80MocksalM1 - ERR14210224: Starting alignment
+G1_M_mock-31_80MocksalM1 - ERR14210224: Alignment completed
+G1_M_mock-31_80MocksalM1 - ERR14210224: Copying read counts
+G1_M_mock-31_80MocksalM1 - ERR14210224: Read counts copied
+G1_M_mock-31_80MocksalM1 - ERR14210225: Starting alignment
+G1_M_mock-31_80MocksalM1 - ERR14210225: Alignment completed
+G1_M_mock-31_80MocksalM1 - ERR14210225: Copying read counts
+G1_M_mock-31_80MocksalM1 - ERR14210225: Read counts copied
+G2_M_mock-32_80MocksalM2 - ERR14210226: Starting alignment
+G2_M_mock-32_80MocksalM2 - ERR14210226: Alignment completed
+G2_M_mock-32_80MocksalM2 - ERR14210226: Copying read counts
+G2_M_mock-32_80MocksalM2 - ERR14210226: Read counts copied
+G2_M_mock-32_80MocksalM2 - ERR14210227: Starting alignment
+G2_M_mock-32_80MocksalM2 - ERR14210227: Alignment completed
+G2_M_mock-32_80MocksalM2 - ERR14210227: Copying read counts
+G2_M_mock-32_80MocksalM2 - ERR14210227: Read counts copied
+G3_M_mock-33_80MocksalM3 - ERR14210228: Starting alignment
+G3_M_mock-33_80MocksalM3 - ERR14210228: Alignment completed
+G3_M_mock-33_80MocksalM3 - ERR14210228: Copying read counts
+G3_M_mock-33_80MocksalM3 - ERR14210228: Read counts copied
+G3_M_mock-33_80MocksalM3 - ERR14210229: Starting alignment
+G3_M_mock-33_80MocksalM3 - ERR14210229: Alignment completed
+G3_M_mock-33_80MocksalM3 - ERR14210229: Copying read counts
+G3_M_mock-33_80MocksalM3 - ERR14210229: Read counts copied
+G4_M_mock-34_80MocksalM4 - ERR14210230: Starting alignment
+G4_M_mock-34_80MocksalM4 - ERR14210230: Alignment completed
+G4_M_mock-34_80MocksalM4 - ERR14210230: Copying read counts
+G4_M_mock-34_80MocksalM4 - ERR14210230: Read counts copied
+G4_M_mock-34_80MocksalM4 - ERR14210231: Starting alignment
+G4_M_mock-34_80MocksalM4 - ERR14210231: Alignment completed
+G4_M_mock-34_80MocksalM4 - ERR14210231: Copying read counts
+G4_M_mock-34_80MocksalM4 - ERR14210231: Read counts copied
+G5_F_mock-35_80MocksalF1 - ERR14210232: Starting alignment
+G5_F_mock-35_80MocksalF1 - ERR14210232: Alignment completed
+G5_F_mock-35_80MocksalF1 - ERR14210232: Copying read counts
+G5_F_mock-35_80MocksalF1 - ERR14210232: Read counts copied
+G5_F_mock-35_80MocksalF1 - ERR14210233: Starting alignment
+G5_F_mock-35_80MocksalF1 - ERR14210233: Alignment completed
+G5_F_mock-35_80MocksalF1 - ERR14210233: Copying read counts
+G5_F_mock-35_80MocksalF1 - ERR14210233: Read counts copied
+G6_F_mock-36_80MocksalF2 - ERR14210234: Starting alignment
+G6_F_mock-36_80MocksalF2 - ERR14210234: Alignment completed
+G6_F_mock-36_80MocksalF2 - ERR14210234: Copying read counts
+G6_F_mock-36_80MocksalF2 - ERR14210234: Read counts copied
+G6_F_mock-36_80MocksalF2 - ERR14210235: Starting alignment
+G6_F_mock-36_80MocksalF2 - ERR14210235: Alignment completed
+G6_F_mock-36_80MocksalF2 - ERR14210235: Copying read counts
+G6_F_mock-36_80MocksalF2 - ERR14210235: Read counts copied
+G7_F_mock-37_80MocksalF3 - ERR14210236: Starting alignment
+G7_F_mock-37_80MocksalF3 - ERR14210236: Alignment completed
+G7_F_mock-37_80MocksalF3 - ERR14210236: Copying read counts
+G7_F_mock-37_80MocksalF3 - ERR14210236: Read counts copied
+G7_F_mock-37_80MocksalF3 - ERR14210237: Starting alignment
+G7_F_mock-37_80MocksalF3 - ERR14210237: Alignment completed
+G7_F_mock-37_80MocksalF3 - ERR14210237: Copying read counts
+G7_F_mock-37_80MocksalF3 - ERR14210237: Read counts copied
+G8_F_mock-38_80MocksalF4 - ERR14210238: Starting alignment
+G8_F_mock-38_80MocksalF4 - ERR14210238: Alignment completed
+G8_F_mock-38_80MocksalF4 - ERR14210238: Copying read counts
+G8_F_mock-38_80MocksalF4 - ERR14210238: Read counts copied
+G8_F_mock-38_80MocksalF4 - ERR14210239: Starting alignment
+G8_F_mock-38_80MocksalF4 - ERR14210239: Alignment completed
+G8_F_mock-38_80MocksalF4 - ERR14210239: Copying read counts
+G8_F_mock-38_80MocksalF4 - ERR14210239: Read counts copied
+G9_M_cov-47_80CoVsalM1 - ERR14210240: Starting alignment
+G9_M_cov-47_80CoVsalM1 - ERR14210240: Alignment completed
+G9_M_cov-47_80CoVsalM1 - ERR14210240: Copying read counts
+G9_M_cov-47_80CoVsalM1 - ERR14210240: Read counts copied
+G9_M_cov-47_80CoVsalM1 - ERR14210241: Starting alignment
+G9_M_cov-47_80CoVsalM1 - ERR14210241: Alignment completed
+G9_M_cov-47_80CoVsalM1 - ERR14210241: Copying read counts
+G9_M_cov-47_80CoVsalM1 - ERR14210241: Read counts copied
